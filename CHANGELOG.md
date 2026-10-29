@@ -14,6 +14,8 @@ is preserved in `git log`; this file documents fork-specific changes only.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-10-29
+
 ### Security
 
 - `/o/authorize/` refuses an impersonated session (Alliance Auth 5.6
@@ -31,6 +33,14 @@ is preserved in `git log`; this file documents fork-specific changes only.
   enumerates `reason` values needs the new one. The check reads the
   `hijack_history` session key, so it applies on every supported AA
   version; tokens issued before the upgrade are not revoked.
+
+### Fixed
+
+- The Russian and Ukrainian catalogues cover every string. Before, about
+  half of the Russian and most of the Ukrainian admin and CLI strings
+  fell back to English, a few entries showed a translation of a
+  different string (Ukrainian "Logout" read "Confirm Logout"), and the
+  Ukrainian catalogue header was marked fuzzy.
 
 ## [0.7.0] - 2026-10-18
 
@@ -995,7 +1005,8 @@ latter to mitigate cache-poisoning across release runs).
 
 For changes prior to this fork's divergence, see `git log` and the upstream releases page.
 
-[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.5.0...v0.6.0

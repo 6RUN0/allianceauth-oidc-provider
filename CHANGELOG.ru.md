@@ -14,7 +14,9 @@
 
 ## [Unreleased]
 
-### Security
+## [0.7.1] - 2026-10-29
+
+### Безопасность
 
 - `/o/authorize/` отказывает имперсонированной сессии (`allianceauth.impersonate`
   в Alliance Auth 5.6, django-hijack). Раньше endpoint выдавал code от имени
@@ -29,6 +31,14 @@
   Дашборду или алерту, перечисляющему значения `reason`, нужно новое значение.
   Проверка читает ключ сессии `hijack_history`, поэтому действует на всех
   поддерживаемых версиях AA; токены, выданные до обновления, не отзываются.
+
+### Исправлено
+
+- Русский и украинский каталоги переводов покрывают все строки. Раньше около
+  половины русских и большая часть украинских строк админки и CLI выводились
+  по-английски, у нескольких записей стоял перевод другой строки (украинское
+  "Logout" читалось как "Confirm Logout"), а заголовок украинского каталога
+  был помечен fuzzy.
 
 ## [0.7.0] - 2026-10-18
 
@@ -1031,7 +1041,8 @@ cache-poisoning vector между release-прогонами).
 
 Что было до точки расхождения форка — смотрите `git log` и страницу релизов оригинала.
 
-[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.5.0...v0.6.0
