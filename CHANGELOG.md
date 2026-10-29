@@ -14,6 +14,24 @@ is preserved in `git log`; this file documents fork-specific changes only.
 
 ## [Unreleased]
 
+### Security
+
+- `/o/authorize/` refuses an impersonated session (Alliance Auth 5.6
+  `allianceauth.impersonate`, django-hijack). The endpoint previously
+  issued a code for the impersonated user - without a click when the
+  application has `skip_authorization` or consent was already given -
+  so the impersonator got tokens carrying that user's identity in the
+  RP, and the refresh token kept working after the impersonation
+  ended. AA blocks its own services and SSO during impersonation for
+  the same reason. The request now gets the 403 denied page, is logged
+  as `OIDC DENIED: impersonation` with the impersonator's pk, and is
+  counted under `reason="impersonation"` in
+  `aa_oidc_authorize_denied_total` and
+  `aa_oidc_policy_rejections_total`. A dashboard or alert that
+  enumerates `reason` values needs the new one. The check reads the
+  `hijack_history` session key, so it applies on every supported AA
+  version; tokens issued before the upgrade are not revoked.
+
 ## [0.7.0] - 2026-10-18
 
 ### Changed

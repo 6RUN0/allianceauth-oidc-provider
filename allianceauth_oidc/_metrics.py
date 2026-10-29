@@ -140,6 +140,8 @@ tokens_issued = _counter(
 #   gate (no per-app check ran).
 # - ``"app"`` — caller has global access but failed the state/groups
 #   whitelist for the specific application.
+# - ``"impersonation"`` - the session is impersonated (django-hijack);
+#   refused before the policy runs.
 # Anonymous callers do NOT contribute here: they are redirected to
 # ``LOGIN_URL`` rather than denied, and counting redirects would
 # conflate "user needs to log in" with "user denied access". Operators
@@ -203,7 +205,8 @@ bcl_dispatches = _counter(
 #   site, so a Grafana panel can rate-limit to specific stages (e.g.
 #   "spike in ``validate_refresh`` after a group rename").
 # - ``reason`` — one of ``DenyReason`` values
-#   (``"global"`` / ``"app"``) plus the validator-specific
+#   (``"global"`` / ``"app"``), the authorize-only ``"impersonation"``,
+#   plus the validator-specific
 #   ``"app_unusable"`` (app row has ``active=False``) and
 #   ``"no_client"`` (``save_bearer`` path with no resolved client).
 #   ``"unknown"`` is a defensive fallback for partially-mocked

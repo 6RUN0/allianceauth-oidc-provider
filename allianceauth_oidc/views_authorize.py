@@ -46,6 +46,25 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(f"extensions.{__name__}")
 
+# django-hijack's stack of impersonator pks, the key AA 5.6's
+# ``allianceauth.impersonate.utils.SESSION_KEY`` reads. Read directly
+# so the gate also holds on AA lines that ship no impersonation app.
+HIJACK_SESSION_KEY = "hijack_history"
+
+
+def _impersonator_pk(request: HttpRequest) -> str | None:
+    """
+    Return the impersonator's pk when the session is impersonated.
+
+    An empty stack is what django-hijack leaves after a release, so it
+    counts as an ordinary session.
+    """
+    session = getattr(request, "session", None)
+    history = session.get(HIJACK_SESSION_KEY) if session is not None else None
+    if not history:
+        return None
+    return str(history[-1])
+
 
 def _max_age_expired(request: HttpRequest, user: UserLike | None) -> bool:
     """
@@ -379,6 +398,36 @@ class AuthAuthorizationView(AuthorizationView):
             f"{redirect_uri}{separator}{urlencode(params)}"
         )
 
+    def _reject_impersonated_session(
+        self, request: HttpRequest, user: UserLike | None
+    ) -> HttpResponseBase | None:
+        """
+        Refuse an impersonated session with the 403 denied page.
+
+        A code minted here would carry the impersonated user's identity
+        into the RP and outlive the impersonation via the refresh token;
+        AA blocks its own services and SSO during impersonation for the
+        same reason. Returns ``None`` for an ordinary session.
+        """
+        impersonator_pk = _impersonator_pk(request)
+        if impersonator_pk is None:
+            return None
+        self._record_denial(reason="impersonation")
+        logger.warning(
+            "OIDC DENIED: impersonation user=%s impersonator_pk=%s path=%s method=%s",  # noqa: E501
+            user,
+            impersonator_pk,
+            getattr(request, "path", None),
+            getattr(request, "method", None),
+        )
+        return self._access_denied_response(
+            request,
+            username=str(user),
+            error_message=_(
+                "Authorization is not available while impersonating"
+            ),
+        )
+
     def _get_app(self, request: HttpRequest) -> AllianceAuthApplication | None:
         """
         Retrieve the active OAuth2 Application by ``client_id``.
@@ -561,15 +610,17 @@ class AuthAuthorizationView(AuthorizationView):
         2. Anonymous short-circuit — fall through to
            ``LoginRequiredMixin`` so an unauthenticated request lands
            on ``LOGIN_URL`` instead of the policy-denied page.
-        3. JAR rejection (``request`` / ``request_uri``) — OIDC Core
+        3. Impersonation refusal - an impersonated session (django-hijack
+           ``hijack_history``) gets the denied page, never a code.
+        4. JAR rejection (``request`` / ``request_uri``) — OIDC Core
            1.0 §6.1 / §6.2 ``request_not_supported``. After the
            anonymous short-circuit (the conformance suite's browser
            must reach the login form first) and before
            ``enforce_reauth`` (the request is rejected regardless, so
            never ``logout()`` an existing session on its account).
-        4. ``enforce_reauth`` — OIDC Core 1.0 §3.1.2.1
+        5. ``enforce_reauth`` — OIDC Core 1.0 §3.1.2.1
            ``prompt=login`` / ``max_age`` handling.
-        5. Access policy gate (``AccessPolicy.decide``) on every
+        6. Access policy gate (``AccessPolicy.decide``) on every
            authenticated request, GET or POST. Centralising the gate
            here closes the POST-bypass that arises if the check lives
            in ``get()``/``post()`` separately.
@@ -598,9 +649,14 @@ class AuthAuthorizationView(AuthorizationView):
         if not getattr(user, "is_authenticated", False):
             return super().dispatch(request, *args, **kwargs)
 
-        jar_rejection = self._reject_unsupported_request_object(request)
-        if jar_rejection is not None:
-            return jar_rejection
+        # Both before ``enforce_reauth``: a request refused anyway must
+        # never ``logout()`` the session (for an impersonated one that
+        # would end the impersonation as a side effect).
+        rejection = self._reject_impersonated_session(request, user)
+        if rejection is None:
+            rejection = self._reject_unsupported_request_object(request)
+        if rejection is not None:
+            return rejection
 
         # OIDC Core 1.0 §3.1.2.1 ``prompt=login`` / ``max_age``
         # enforcement. Force re-authentication when the client
