@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-20 19:35+0000\n"
+"POT-Creation-Date: 2026-10-29 18:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -80,6 +80,15 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Realign DOT's UUIDField columns (idtoken.jti, refreshtoken.token_family) "
+"with Django's native-uuid type on MariaDB >= 10.7 (fixes 1406 'Data too "
+"long')."
+msgstr ""
+
+msgid "Show the ALTERs that would run without executing them."
+msgstr ""
+
+msgid ""
 "Mint a fresh RSA private key for JWKS rotation; print PEM and RFC 7638 "
 "thumbprint."
 msgstr ""
@@ -116,7 +125,9 @@ msgstr ""
 #, python-format
 msgid ""
 "Audit reason forwarded to the oidc_logout_required signal and the operator "
-"log line. Free-form string; downstream BCL receivers may filter on it. "
+"log line. Conventionally one of: user_revoked, user_deactivated, "
+"groups_changed, state_changed, user_deleted (the v1 lifecycle set downstream "
+"BCL receivers filter on). Custom values are accepted but may bypass filters. "
 "Default: %(default)s."
 msgstr ""
 
@@ -141,6 +152,9 @@ msgid "Opaque (random string)"
 msgstr ""
 
 msgid "JWT (RFC 9068)"
+msgstr ""
+
+msgid "Hashed on Save. Copy it now if this is a new secret."
 msgstr ""
 
 msgid ""
@@ -351,6 +365,9 @@ msgstr ""
 msgid "Issued authorization code audits"
 msgstr ""
 
+msgid "Character portrait"
+msgstr ""
+
 msgid "is requesting access to your Alliance Auth User data"
 msgstr ""
 
@@ -390,13 +407,16 @@ msgstr ""
 msgid "This action has been logged"
 msgstr ""
 
-msgid "Confirm Logout requested by"
-msgstr ""
-
 msgid "Confirm Logout"
 msgstr ""
 
+msgid "Confirm Logout requested by"
+msgstr ""
+
 msgid "Logout"
+msgstr ""
+
+msgid "Authorization is not available while impersonating"
 msgstr ""
 
 msgid "User not allowed global OIDC access"
