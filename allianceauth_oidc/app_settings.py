@@ -109,6 +109,7 @@ _DEFAULT_FORCE_EMAIL_VERIFIED: Final[bool | None] = None
 # Opaque-by-default keeps the AS feature-flagged off: operators
 # explicitly opt into JWT access tokens via the OAUTH2_PROVIDER dict.
 _DEFAULT_ACCESS_TOKEN_FORMAT: Final[Literal["opaque", "jwt"]] = "opaque"
+_VALID_ACCESS_TOKEN_FORMATS: Final = frozenset({"opaque", "jwt"})
 # Conservative size threshold for the JWT-access-token size warning.
 # Apache LimitRequestFieldSize defaults to 8190; nginx
 # large_client_header_buffers to 8 KB; HAProxy tune.bufsize to 16 KB.
@@ -213,7 +214,7 @@ class OIDCSettings:
                 f"got {self.portrait_size}"
             )
             raise ValueError(msg)
-        if self.default_access_token_format not in {"opaque", "jwt"}:
+        if self.default_access_token_format not in _VALID_ACCESS_TOKEN_FORMATS:
             msg = (
                 "ALLIANCEAUTH_OIDC_DEFAULT_ACCESS_TOKEN_FORMAT must be "
                 "one of {'opaque', 'jwt'}, got "

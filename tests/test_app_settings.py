@@ -54,6 +54,11 @@ class TestOIDCSettingsValidation(SimpleTestCase):
         with self.assertRaisesRegex(ValueError, "LOG_MASK_TAIL"):
             OIDCSettings(**_good_kwargs(log_mask_tail=-1))
 
+    def test_invalid_access_token_format_rejected(self):
+        """Untyped callers can bypass the Literal annotation."""
+        with self.assertRaisesRegex(ValueError, "DEFAULT_ACCESS_TOKEN_FORMAT"):
+            OIDCSettings(**_good_kwargs(default_access_token_format="JWT"))
+
     def test_invalid_portrait_size_rejected(self):
         # 100 is not one of EVE's served sizes; the full set is the
         # invariant we want to surface in the error message.
