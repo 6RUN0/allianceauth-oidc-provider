@@ -231,7 +231,7 @@ jobs:
         # supply-chain reason the actions above are SHA-pinned; zizmor's
         # ``unpinned-images`` audit enforces it. Refresh the digest when
         # bumping the MariaDB minor.
-        image: mariadb:11.4@sha256:1b46b73d4b629022dfa29e6db3bb0d63b5df714fc3bfbe5057d63d76d8f6054b
+        image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
         env:
           MARIADB_ROOT_PASSWORD: oidc  # pragma: allowlist secret
           MARIADB_DATABASE: oidc
@@ -291,7 +291,7 @@ jobs:
         run: uv build
 
       - name: Upload distribution artefacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: dist
           path: dist/
