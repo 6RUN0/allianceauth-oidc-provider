@@ -14,6 +14,15 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-23
+
+### Изменено
+
+- В `uv.lock` для Python 3.12 и 3.13 закреплена Alliance Auth 5.7.1,
+  для Python 3.10 и 3.11 - Alliance Auth 5.6.0. В обеих конфигурациях
+  AA 5 используются Django 5.2.20, django-oauth-toolkit 3.4.2 и oauthlib 4.0.1.
+  Требования пакета к зависимостям не изменились.
+
 ## [0.7.1] - 2026-10-29
 
 ### Безопасность
@@ -1041,7 +1050,8 @@ cache-poisoning vector между release-прогонами).
 
 Что было до точки расхождения форка — смотрите `git log` и страницу релизов оригинала.
 
-[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/6RUN0/allianceauth-oidc-provider/compare/v0.6.0...v0.6.1
