@@ -301,6 +301,7 @@ The back-channel-logout dispatch path (`tasks.send_logout_token`) and the audit-
     Before widening the floor back to `>=3.4` to spare operators an upgrade, read those tests
     (`tests/test_revoke_introspect.py`, `tests/test_multiapp.py`) - the range would then span two
     incompatible revocation semantics with only the upper one exercised.
+
   - *Schema* drift (new abstract columns or a column-type/length change) cannot be pinned away —
     a query against a column the migrations never created fails at runtime, not just under
     `--check`. DOT 3.4 hit this: it added `registration_source` and `cimd_expires_at` and widened
